@@ -81,7 +81,7 @@ func NewRenderer(opts ...Option) *Renderer {
 	}
 
 	opts = append([]Option{renderer.WithNodeRenderers[util.BufWriter, Config](nodes)}, opts...)
-	r.Helper = renderer.NewHelper[util.BufWriter](opts...)
+	r.Helper = new(renderer.HelperBuilder[util.BufWriter, Config]).Options(opts...).Build()
 
 	return r
 }
