@@ -61,12 +61,12 @@ For more information on the `batch`{{copy}} processor configuration, see the [Op
 
 ## Export logs to Loki using a OpenTelemetry exporter
 
-We will use the `otlphttp/logs`{{copy}} exporter to send the logs to the Loki native OTLP endpoint. Add the following configuration to the `otel-config.yaml`{{copy}} file:
+We will use the `otlp_http/logs`{{copy}} exporter to send the logs to the Loki native OTLP endpoint. Add the following configuration to the `otel-config.yaml`{{copy}} file:
 
 ```yaml
 # Exporters
 exporters:
-  otlphttp/logs:
+  otlp_http/logs:
     endpoint: "http://loki:3100/otlp"
     tls:
       insecure: true
@@ -74,13 +74,13 @@ exporters:
 
 In this configuration:
 
-- `exporters`{{copy}}: The list of exporters to export telemetry data. In this case, we are using the `otlphttp/logs`{{copy}} exporter.
-- `otlphttp/logs`{{copy}}: The OpenTelemetry exporter that accepts telemetry data from other `otelcol`{{copy}} components and writes them over the network using the OTLP HTTP protocol.
+- `exporters`{{copy}}: The list of exporters to export telemetry data. In this case, we are using the `otlp_http/logs`{{copy}} exporter.
+- `otlp_http/logs`{{copy}}: The OpenTelemetry exporter that accepts telemetry data from other `otelcol`{{copy}} components and writes them over the network using the OTLP HTTP protocol.
 - `endpoint`{{copy}}: The URL to send the telemetry data to. In this case, we are sending the logs to the Loki native OTLP endpoint at `http://loki:3100/otlp`{{copy}}.
 - `tls`{{copy}}: The TLS configuration for the exporter. In this case, we are setting `insecure`{{copy}} to `true`{{copy}} to disable TLS verification.
 - `insecure`{{copy}}: Disables TLS verification. This is set to `true`{{copy}} as we are using an insecure connection.
 
-For more information on the `otlphttp/logs`{{copy}} exporter configuration, see the [OpenTelemetry Exporter OTLP HTTP documentation](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/otlphttpexporter/README.md)
+For more information on the `otlp_http/logs`{{copy}} exporter configuration, see the [OpenTelemetry Exporter OTLP HTTP documentation](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/otlphttpexporter/README.md)
 
 ## Creating the pipeline
 
@@ -93,7 +93,7 @@ service:
     logs:
       receivers: [otlp]
       processors: [batch]
-      exporters: [otlphttp/logs]
+      exporters: [otlp_http/logs]
 ```{{copy}}
 
 In this configuration:
@@ -101,7 +101,7 @@ In this configuration:
 - `pipelines`{{copy}}: The list of pipelines to connect the receiver, processor, and exporter. In this case, we are using the `logs`{{copy}} pipeline but there is also pipelines for metrics, traces, and continuous profiling.
 - `receivers`{{copy}}: The list of receivers to receive telemetry data. In this case, we are using the `otlp`{{copy}} receiver component we created earlier.
 - `processors`{{copy}}: The list of processors to process telemetry data. In this case, we are using the `batch`{{copy}} processor component we created earlier.
-- `exporters`{{copy}}: The list of exporters to export telemetry data. In this case, we are using the `otlphttp/logs`{{copy}} component exporter we created earlier.
+- `exporters`{{copy}}: The list of exporters to export telemetry data. In this case, we are using the `otlp_http/logs`{{copy}} component exporter we created earlier.
 
 ## Load the configuration
 
@@ -123,7 +123,7 @@ processors:
 
 # Exporters
 exporters:
-  otlphttp/logs:
+  otlp_http/logs:
     endpoint: "http://loki:3100/otlp"
     tls:
       insecure: true
@@ -134,7 +134,7 @@ service:
     logs:
       receivers: [otlp]
       processors: [batch]
-      exporters: [otlphttp/logs]
+      exporters: [otlp_http/logs]
 ```{{copy}}
 
 Next, we need apply the configuration to the OpenTelemetry Collector. To do this, we will restart the OpenTelemetry Collector container:
