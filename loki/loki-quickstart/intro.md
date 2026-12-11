@@ -8,7 +8,7 @@ The Docker Compose configuration runs the following components, each in its own 
   [flog](https://github.com/mingrammer/flog) is a log generator for common log formats.
 - **Grafana Alloy**: which scrapes the log lines from flog, and pushes them to Loki through the gateway.
 - **Gateway** (nginx) which receives requests and redirects them to the Loki container.
-- **Loki**: which runs all Loki components (Distributor, Ingester, Query Frontend, Query Scheduler, Querier, Compactor, and Ruler) together in a single monolithic process.
+- **Loki**: which runs all Loki components (Distributor, Ingester, Pattern Ingester, Query Frontend, Query Scheduler, Querier, Compactor, and Ruler) together in a single monolithic process.
 - **Silo**: which Loki uses to store its index and chunks.
 - **Grafana**: which provides visualization of the log lines captured within Loki.
 
