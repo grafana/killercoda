@@ -6,7 +6,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/yuin/goldmark-meta/v2 v2.0.3
 	github.com/yuin/goldmark/v2 v2.1.16
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 	mvdan.cc/xurls/v2 v2.5.0
 )
 
